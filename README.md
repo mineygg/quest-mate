@@ -15,7 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
 </p>
 
-> **Unofficial.** Not affiliated with Discord. Automating quests may go against Discord's Terms of Service and can
+> **Unofficial.** Not affiliated with Discord. Automating quests goes against Discord's Terms of Service and can
 > get an account restricted or banned. Use it at your own risk. See [Disclaimer](#more-details).
 
 ## Features
@@ -120,7 +120,7 @@ It runs on its own from there, or tap **Run quests now** on Home.
 - Dark by default; switch to light or follow the system theme in Settings.
 
 **Disclaimer**
-Unofficial, not affiliated with Discord. Automating quests may go against Discord's Terms of Service and can get
+Unofficial, not affiliated with Discord. Automating quests goes against Discord's Terms of Service and can get
 an account restricted or banned. Use it at your own risk. Provided without warranty under the GNU GPL v3.
 
 **Development**
