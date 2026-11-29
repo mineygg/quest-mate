@@ -95,7 +95,21 @@ class Quest(var json: JSONObject) {
             return null
         }
 
+    /**
+     * CDN URL of one of the video task's assets ("video_hls" = the .m3u8 master playlist, "video" = 1080p mp4,
+     * "video_low_res" = 720p mp4), or null. Discord gives the path relative to the CDN root.
+     */
+    fun videoUrl(taskKey: String, asset: String = "video_hls"): String? {
+        val tasks = (config.optJSONObject("task_config_v2") ?: config.optJSONObject("task_config"))
+            ?.optJSONObject("tasks") ?: return null
+        val path = tasks.optJSONObject(taskKey)?.optJSONObject("assets")?.optJSONObject(asset)
+            ?.optString("url")?.takeIf { it.isNotBlank() } ?: return null
+        return if (path.startsWith("http")) path else CDN + path.trimStart('/')
+    }
+
     companion object {
+        const val CDN = "https://cdn.discordapp.com/"
+
         fun parseTime(s: String): Long? =
             runCatching { OffsetDateTime.parse(s).toInstant().toEpochMilli() }
                 .recoverCatching { Instant.parse(s).toEpochMilli() }

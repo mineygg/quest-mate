@@ -155,11 +155,21 @@ class QuestRunner(private val ctx: Context, private val store: Store) {
         }
     }
 
+    /** Video quests: while the progress is sent, the video itself is fetched like the client's player would (see [VideoWatcher]). */
+    private suspend fun runVideo(quest: Quest, info: TaskInfo, api: DiscordApi): Boolean {
+        val watcher = VideoWatcher.start(quest, info)
+        try {
+            return sendVideoProgress(quest, info, api)
+        } finally {
+            watcher?.stop()
+        }
+    }
+
     /**
      * Video quests: Discord only accepts a timestamp that is at most ~10 s ahead of the real time since
      * enrollment, so progress is sent in small steps at a human-looking pace.
      */
-    private suspend fun runVideo(quest: Quest, info: TaskInfo, api: DiscordApi): Boolean {
+    private suspend fun sendVideoProgress(quest: Quest, info: TaskInfo, api: DiscordApi): Boolean {
         val maxFuture = 10
         val step = 7
         val enrolledAt = quest.enrolledAtMs ?: System.currentTimeMillis()
